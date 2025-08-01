@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- 参数配置 -->
+  <rosparam file="$(find lidar_pose_calculator)/config/params.yaml" command="load" />
+  
+  <!-- 启动参数 -->
+  <arg name="pointcloud_topic" default="/livox/lidar" />
+  <arg name="imu_topic" default="/livox/imu" />
+  <arg name="visualization" default="true" />
+  
+  <!-- 启动激光雷达姿态高度计算节点 -->
+  <node name="lidar_pose_height_calculator" 
+        pkg="lidar_pose_calculator" 
+        type="lidar_pose_height_calculator" 
+        output="screen">
+    
+    <!-- 重映射话题 -->
+    <remap from="/livox_frame" to="$(arg pointcloud_topic)" if="$(eval arg('pointcloud_topic') != '')"/>
+    <remap from="/imu/data" to="$(arg imu_topic)" if="$(eval arg('imu_topic') != '')"/>
+  </node>
+  
+  <!-- 可选：启动RViz可视化 -->
+  <group if="$(arg visualization)">
+    <node name="rviz" 
+          pkg="rviz" 
+          type="rviz" 
+          args="-d $(find lidar_pose_calculator)/config/visualization.rviz"
+          output="screen" />
+  </group>
+</launch>

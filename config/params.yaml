@@ -1,0 +1,40 @@
+# 激光雷达姿态高度计算参数配置
+
+lidar_pose_height_calculator:
+  # 地面分割参数
+  ground_distance_threshold: 0.1      # 地面分割距离阈值 (m)
+  ground_angle_threshold: 10.0        # 地面法向量角度阈值 (度)
+  max_iterations: 1000                # RANSAC最大迭代次数
+  
+  # 点云预处理参数
+  voxel_size: 0.1                     # 体素滤波尺寸 (m)
+  height_filter_min: -3.0             # 高度过滤最小值 (m)
+  height_filter_max: 3.0              # 高度过滤最大值 (m)
+  width_filter_min: -2.5      
+  width_filter_max: 2.5       
+  dis_filter_min: 0.0   
+  dis_filter_max: 20.0 
+  
+  # 传感器融合参数
+  imu_fusion_weight: 0.98             # IMU融合权重 (0-1, 越大越信任IMU)
+  
+  # 可视化参数
+  enable_plane_visualization: true     # 是否启用平面可视化
+  plane_grid_size: 15                 # 平面网格密度
+  plane_transparency: 0.3             # 平面透明度 (0-1)
+
+# 不同雷达类型的预设参数
+velodyne_16:
+  ground_distance_threshold: 0.15
+  ground_angle_threshold: 15.0
+  voxel_size: 0.2
+
+velodyne_32:
+  ground_distance_threshold: 0.1
+  ground_angle_threshold: 10.0
+  voxel_size: 0.1
+
+livox_horizon:
+  ground_distance_threshold: 0.08
+  ground_angle_threshold: 8.0
+  voxel_size: 0.05
